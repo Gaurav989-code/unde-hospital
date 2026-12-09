@@ -52,7 +52,6 @@ const Footer = () => {
 
         {/* ================= MAIN FOOTER ================= */}
         <div className="mt-5 overflow-hidden rounded-[2rem] bg-[#073c42] text-white">
-          {/* Main content */}
           <div className="grid gap-12 px-6 py-12 sm:px-10 sm:py-14 lg:grid-cols-[1.3fr_0.7fr_1fr] lg:px-14 lg:py-16">
             {/* BRAND */}
             <div>
@@ -82,7 +81,6 @@ const Footer = () => {
                 understanding and respect for every individual and family.
               </p>
 
-              {/* Simple quote */}
               <div className="mt-7 border-l-2 border-[#f2a36a] pl-4">
                 <p className="text-sm font-medium leading-relaxed text-white/80">
                   “A supportive space for care, healing and recovery.”
@@ -113,7 +111,7 @@ const Footer = () => {
               </nav>
             </div>
 
-            {/* CONTACT CARDS */}
+            {/* CONTACT */}
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#f2a36a]">
                 Contact
@@ -122,7 +120,7 @@ const Footer = () => {
               <div className="mt-6 space-y-3">
                 {/* Phone */}
                 <a
-                  href="tel:+91XXXXXXXXXX"
+                  href="tel:+919822427570"
                   className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#f2a36a]/40 hover:bg-white/[0.09]"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f2a36a] text-lg text-[#073c42]">
@@ -135,7 +133,7 @@ const Footer = () => {
                     </span>
 
                     <span className="mt-1 block text-sm font-semibold text-white">
-                      +91 XXXXX XXXXX
+                      +91 98224 27570
                     </span>
                   </span>
                 </a>
@@ -172,9 +170,11 @@ const Footer = () => {
                     </span>
 
                     <span className="mt-1 block text-sm leading-relaxed text-white/70">
-                      UNDE Hospital,
+                      Opp. Ganpati Mandir,
                       <br />
-                      Maharashtra, India
+                      Subash Colony, Shrirampur,
+                      <br />
+                      Dist. Ahilyanagar, Maharashtra
                     </span>
                   </span>
                 </div>
@@ -185,11 +185,13 @@ const Footer = () => {
           {/* ================= BOTTOM BAR ================= */}
           <div className="border-t border-white/10 px-6 py-6 sm:px-10 lg:px-14">
             <div className="flex flex-col gap-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+              {/* Copyright */}
               <p className="text-xs text-white/40">
                 © {new Date().getFullYear()} UNDE Hospital.
                 <span className="ml-1">All rights reserved.</span>
               </p>
 
+              {/* Policies + Developer Credit */}
               <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-white/40 sm:justify-end">
                 <Link
                   to="/privacy-policy"
@@ -204,10 +206,21 @@ const Footer = () => {
                   Terms & Conditions
                 </Link>
 
-                <span className="flex items-center gap-1">
-                  Made with
-                  <FiHeart className="mx-1 text-[#d9681e]" />
-                  care
+                <span className="hidden h-1 w-1 rounded-full bg-white/20 sm:block" />
+
+                {/* Developer Credit */}
+                <span className="flex flex-wrap items-center justify-center gap-1.5">
+                  Crafted with
+                  <FiHeart className="text-red-400" />
+                  by
+                  <a
+                    href="https://gtech-solutions.onrender.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-white transition-colors duration-300 hover:text-[#f2a36a]"
+                  >
+                    GTech Solutions Pvt Ltd
+                  </a>
                 </span>
               </div>
             </div>
