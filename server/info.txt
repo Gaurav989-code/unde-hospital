@@ -1,0 +1,771 @@
+GET
+ All patients
+
+http://localhost:5000/api/patients
+
+GET
+ Recent 10 patients
+
+http://localhost:5000/api/patients/recent
+
+GET
+ Search patients
+
+http://localhost:5000/api/patients?search=Test
+
+GET
+ Pagination
+
+http://localhost:5000/api/patients?page=1&limit=10
+
+
+GET
+ http://localhost:5000/api/patients/stats
+
+
+ import { useEffect, useState } from "react";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { FaPrint, FaFileCirclePlus } from "react-icons/fa6";
+
+import {
+  getPatientById,
+  registerPatient,
+  updatePatient,
+} from "../services/dashboardService";
+
+// ============================================================
+// CLINICAL OPTIONS
+// ============================================================
+
+const clinicalOptions = [
+  {
+    id: "depression",
+    name: "Depressive Disorder",
+    marathi: "उदासीनता",
+    mental: [
+      "Persistent feelings of sadness, emptiness, or hopelessness (उदास वाटणे)",
+      "Loss of interest or pleasure in daily activities (कशातही मन न रमणे)",
+      "Lack of enthusiasm, low motivation, and feelings of worthlessness (निरुत्साही वाटणे)",
+      "Difficulty concentrating, remembering, or making decisions",
+      "Recurrent thoughts of death or suicide (आत्महत्येचे विचार येणे)",
+    ],
+    physical: [
+      "Chronic fatigue, tiredness, and low physical energy",
+      "Sleep disturbances (insomnia or sleeping too much)",
+      "Significant changes in appetite and body weight (weight loss or gain)",
+      "Psychomotor changes (noticeably slowed speech/movements or physical restlessness)",
+      "Unexplained body aches, headaches, or digestive problems",
+    ],
+  },
+  {
+    id: "mania",
+    name: "Mood Disorder – Mania",
+    marathi: "हर्ष वायू",
+    mental: [
+      "Abnormally elevated, euphoric, or irritable mood (अतिउत्साहाचे झटके / अति उत्साही वाटणे)",
+      "Racing thoughts and rapid, pressured speech (जास्त बोलणे)",
+      "Inflated self-esteem or grandiosity (unrealistic beliefs about one's abilities or power)",
+      "Easily distracted with poor judgment and impulsive decision-making",
+      "Agitation, aggression, or violent behavior (हिंसक होणे)",
+    ],
+    physical: [
+      "Markedly decreased need for sleep without feeling tired (झोपेची गरज कमी होणे)",
+      "Extreme surge in physical energy and goal-directed hyperactivity",
+      "Physical restlessness and inability to sit still",
+      "Risk-taking physical behaviors (e.g., reckless driving, substance misuse)",
+    ],
+  },
+  {
+    id: "schizophrenia",
+    name: "Schizophrenia",
+    marathi: "स्किझोफ्रेनिया",
+    mental: [
+      "Delusions: Strong false beliefs, paranoia, or unwarranted suspicion (संशय वाटणे)",
+      "Hallucinations: Seeing, hearing, or feeling things that are not real (भास होणे)",
+      "Disorganized Thinking/Speech: Incoherent, illogical, or jumbled speech (असंबद्ध बोलणे)",
+      "Negative Symptoms: Emotional flatness, social withdrawal, and lack of motivation",
+      "Impulsive aggression or violent outbursts triggered by fear or delusions (हिंसक होणे)",
+    ],
+    physical: [
+      "Aimless wandering or pacing without purpose (विनाकारण भटकंती करणे)",
+      "Grossly disorganized behavior or inappropriate physical reactions",
+      "Catatonia (unusual postures, rigid muscles, or lack of physical responsiveness)",
+      "Neglect of personal hygiene, grooming, and nutrition",
+    ],
+  },
+  {
+    id: "anxiety",
+    name: "Anxiety Disorder",
+    marathi: "काळजीचे आजार",
+    mental: [
+      "Excessive, uncontrollable worry about everyday matters (जास्त काळजी वाटणे)",
+      "Irrational fear or a constant sense of impending danger (अकारण भिती वाटणे)",
+      "Feeling mentally on edge, irritable, or restless (अस्वस्थ होणे)",
+      "Difficulty concentrating or mind going blank due to worry",
+    ],
+    physical: [
+      "Heart palpitations, racing heart, or chest tightness (छातीत धडधड होणे)",
+      "Trembling or shaking of hands and body (कंप होणे)",
+      "Feeling of heaviness in the head, dizziness, or headaches (डोके जड वाटणे)",
+      "Sweating, shortness of breath, muscle tension, and stomach upset",
+    ],
+  },
+  {
+    id: "addiction",
+    name: "Addiction / Substance Use Disorder",
+    marathi: "व्यसनाधिनता",
+    mental: [
+      "Intense cravings and preoccupation with obtaining and using substances like cigarettes, cannabis, opium, or alcohol (सिगारेट, गांजा, अफू, दारू व इतर अमली पदार्थांचे सेवन करणे)",
+      "Inability to control or cut down substance use despite wanting to",
+      "Mood swings, irritability, anxiety, or paranoia during intoxication or withdrawal",
+      "Neglecting work, school, or family responsibilities due to substance use",
+    ],
+    physical: [
+      "Tolerance: Needing progressively larger amounts of the substance to achieve the same effect",
+      "Withdrawal Symptoms: Physical sickness when stopping use (shaking, sweating, nausea, rapid heart rate, or seizures)",
+      "Deteriorating physical health (weight loss, bloodshot eyes, slurred speech, poor coordination, or organ damage)",
+    ],
+  },
+];
+
+// ============================================================
+// INITIAL FORM
+// ============================================================
+
+const createInitialForm = () => ({
+  registrationNo: "",
+  serialNumber: "",
+  date: new Date().toISOString().split("T")[0],
+  patientName: "",
+  age: "",
+  gender: "",
+  mobile: "",
+  address: "",
+  admissionDate: "",
+  dischargeDate: "",
+  chiefComplaints: [],
+  mentalSymptoms: [],
+  physicalSymptoms: [],
+  investigation: "",
+  diagnosis: "",
+  treatment: "",
+});
+
+// ============================================================
+// DATE HELPER
+// ============================================================
+
+const formatDate = (value) => {
+  if (!value) return "";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toISOString().split("T")[0];
+};
+
+// ============================================================
+// API RESPONSE HELPER
+// ============================================================
+
+const extractPatient = (response) => {
+  if (!response) return null;
+
+  if (response.patient) return response.patient;
+
+  if (response.data?.patient) return response.data.patient;
+
+  if (response.data?._id) return response.data;
+
+  if (response._id) return response;
+
+  return null;
+};
+
+// ============================================================
+// MAIN COMPONENT
+// ============================================================
+
+export default function PatientRegistration() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  const patientId = searchParams.get("patientId");
+  const isExistingPatient = Boolean(patientId);
+
+  const [form, setForm] = useState(createInitialForm);
+
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  // ============================================================
+  // LOAD EXISTING PATIENT
+  // ============================================================
+
+  useEffect(() => {
+    if (!patientId) {
+      setForm(createInitialForm());
+      setError("");
+      setSuccess("");
+      return;
+    }
+
+    let isMounted = true;
+
+    const loadPatient = async () => {
+      try {
+        setLoading(true);
+        setError("");
+        setSuccess("");
+
+        const response = await getPatientById(patientId);
+        const patient = extractPatient(response);
+
+        if (!patient) {
+          throw new Error("Patient record not found in API response.");
+        }
+
+        if (!isMounted) return;
+
+        setForm({
+          registrationNo: patient.registrationNo ?? "",
+          serialNumber: patient.serialNumber ?? "",
+          date: formatDate(patient.date),
+          patientName: patient.patientName ?? "",
+          age: patient.age ?? "",
+          gender: patient.gender ?? "",
+          mobile: patient.mobile ?? "",
+          address: patient.address ?? "",
+          admissionDate: formatDate(patient.admissionDate),
+          dischargeDate: formatDate(patient.dischargeDate),
+          chiefComplaints: patient.chiefComplaints ?? [],
+          mentalSymptoms: patient.mentalSymptoms ?? [],
+          physicalSymptoms: patient.physicalSymptoms ?? [],
+          investigation: patient.investigation ?? "",
+          diagnosis: patient.diagnosis ?? "",
+          treatment: patient.treatment ?? "",
+        });
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err.response?.data?.message ||
+            err.message ||
+            "Unable to load patient record.",
+        );
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    loadPatient();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [patientId]);
+
+  // ============================================================
+  // INPUT CHANGE
+  // ============================================================
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setError("");
+    setSuccess("");
+  };
+
+  // ============================================================
+  // TOGGLE SYMPTOMS
+  // ============================================================
+
+  const toggleItem = (key, item) => {
+    setForm((prev) => ({
+      ...prev,
+      [key]: prev[key].includes(item)
+        ? prev[key].filter((x) => x !== item)
+        : [...prev[key], item],
+    }));
+
+    setError("");
+    setSuccess("");
+  };
+
+  // ============================================================
+  // TOGGLE CHIEF COMPLAINTS
+  // ============================================================
+
+  const toggleComplaint = (id) => {
+    const selected = form.chiefComplaints.includes(id);
+    const related = clinicalOptions.find((item) => item.id === id);
+
+    setForm((prev) => ({
+      ...prev,
+
+      chiefComplaints: selected
+        ? prev.chiefComplaints.filter((x) => x !== id)
+        : [...prev.chiefComplaints, id],
+
+      mentalSymptoms: selected
+        ? prev.mentalSymptoms.filter((x) => !related.mental.includes(x))
+        : prev.mentalSymptoms,
+
+      physicalSymptoms: selected
+        ? prev.physicalSymptoms.filter((x) => !related.physical.includes(x))
+        : prev.physicalSymptoms,
+    }));
+
+    setError("");
+    setSuccess("");
+  };
+
+  // ============================================================
+  // SELECTED CONDITIONS
+  // ============================================================
+
+  const selectedConditions = clinicalOptions.filter((item) =>
+    form.chiefComplaints.includes(item.id),
+  );
+
+  const mentalOptions = selectedConditions.flatMap((item) => item.mental);
+
+  const physicalOptions = selectedConditions.flatMap((item) => item.physical);
+
+  // ============================================================
+  // SAVE PATIENT AND PRINT FORM
+  // ============================================================
+
+  const handlePrintForm = async () => {
+    if (!form.patientName.trim()) {
+      setError("Please enter patient name.");
+      return;
+    }
+
+    if (form.age === "" || Number(form.age) < 0) {
+      setError("Please enter a valid patient age.");
+      return;
+    }
+
+    if (!form.gender) {
+      setError("Please select patient gender.");
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setError("");
+      setSuccess("");
+
+      const patientData = {
+        ...form,
+        patientName: form.patientName.trim(),
+        age: Number(form.age),
+      };
+
+      let response;
+
+      // Update existing patient
+      if (isExistingPatient) {
+        response = await updatePatient(patientId, patientData);
+      }
+
+      // Register new patient
+      else {
+        response = await registerPatient(patientData);
+      }
+
+      const patient = extractPatient(response);
+
+      if (!patient) {
+        console.error("Unexpected API response:", response);
+
+        throw new Error(
+          "Patient save response is invalid. Check your backend API response.",
+        );
+      }
+
+      // Update form with backend-generated registration number
+      setForm((prev) => ({
+        ...prev,
+        registrationNo: patient.registrationNo ?? prev.registrationNo,
+        serialNumber: patient.serialNumber ?? prev.serialNumber,
+        date: formatDate(patient.date) || prev.date,
+      }));
+
+      setSuccess(
+        isExistingPatient
+          ? `Patient record updated successfully. Registration No: ${
+              patient.registrationNo ?? "-"
+            }`
+          : `Patient registered successfully. Registration No: ${
+              patient.registrationNo ?? "-"
+            }, Serial No: ${patient.serialNumber ?? "-"}`,
+      );
+
+      // Switch new registration to existing patient mode.
+      // This prevents duplicate registration on subsequent prints.
+      if (!isExistingPatient && patient._id) {
+        navigate(`/patient-registration?patientId=${patient._id}`, {
+          replace: true,
+        });
+      }
+
+      // Wait for React state update before printing
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    } catch (err) {
+      console.error("Patient save error:", err);
+
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          "Unable to save patient record.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ============================================================
+  // NEW FORM
+  // ============================================================
+
+  const newForm = () => {
+    if (
+      window.confirm(
+        "Start a new patient form? Unsaved information will be cleared.",
+      )
+    ) {
+      setForm(createInitialForm());
+
+      setError("");
+      setSuccess("");
+
+      navigate("/patient-registration");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  // ============================================================
+  // CSS CLASSES
+  // ============================================================
+
+  const inputClass =
+    "clinical-input w-full border-0 border-b border-gray-400 bg-transparent py-1 text-sm outline-none focus:border-[#D9681E]";
+
+  const compactField = (label, name, type = "text") => (
+    <label className="patient-row" key={name}>
+      <span className="patient-label">{label}:</span>
+
+      <input
+        type={type}
+        name={name}
+        value={form[name] ?? ""}
+        onChange={handleChange}
+        className={inputClass}
+      />
+    </label>
+  );
+
+  const section = (title, content) => (
+    <section className="clinical-section">
+      <h2 className="clinical-heading">{title}</h2>
+      {content}
+    </section>
+  );
+
+  const symptomItem = (key, item) => {
+    const selected = form[key].includes(item);
+
+    return (
+      <label
+        key={item}
+        className={`symptom-row ${
+          selected ? "symptom-selected" : "symptom-unselected"
+        }`}
+      >
+        <input
+          type="checkbox"
+          checked={selected}
+          onChange={() => toggleItem(key, item)}
+          className="accent-[#D9681E] print:hidden"
+        />
+
+        <span className="print:hidden">{selected ? "☑ " : "☐ "}</span>
+
+        <span>{item}</span>
+      </label>
+    );
+  };
+
+  // ============================================================
+  // UI
+  // ============================================================
+
+  return (
+    <div className="min-h-screen bg-slate-100 p-4 print:bg-white print:p-0">
+      {/* Loading */}
+      {loading && (
+        <div className="mx-auto mb-4 max-w-4xl rounded-xl bg-teal-50 p-4 text-center text-sm font-semibold text-[#073C42] print:hidden">
+          Loading patient record...
+        </div>
+      )}
+
+      {/* Hospital Form */}
+      <div className="hospital-paper mx-auto bg-white text-black">
+        {/* Hospital Letterhead */}
+        <header className="hospital-header">
+          <div className="header-left">
+            <img
+              src="/images/unde-logo.png"
+              alt="UNDE Hospital Logo"
+              className="hospital-logo"
+            />
+
+            <div>
+              <strong>Dr. Sunil Unde</strong>
+              <p>M.D. (Psychiatry)</p>
+
+              <p>
+                Reg. No.{" "}
+                <strong>{form.registrationNo || "Not Assigned"}</strong>
+              </p>
+
+              <p>
+                Patient Serial No.{" "}
+                <strong>{form.serialNumber || "Not Assigned"}</strong>
+              </p>
+            </div>
+          </div>
+
+          <div className="header-right">
+            <h1>UNDE HOSPITAL</h1>
+            <p>Mental Health Care</p>
+            <p>Opp. Ganpati Mandir, Subash Colony</p>
+            <p>Shrirampur, Dist. Ahilyanagar</p>
+            <p>Ph: (02422) 222414</p>
+          </div>
+        </header>
+
+        <div className="form-title">PATIENT REGISTRATION FORM</div>
+
+        {/* Record Status */}
+        <div className="px-4 py-2 text-center text-xs font-semibold print:hidden">
+          {isExistingPatient ? (
+            <span className="text-teal-700">Existing Patient Record</span>
+          ) : (
+            <span className="text-orange-600">New Patient Registration</span>
+          )}
+        </div>
+
+        {/* Patient Details */}
+        {section(
+          "PATIENT DETAILS",
+          <div className="patient-details">
+            {compactField("Patient Name", "patientName")}
+            {compactField("Registration Date", "date", "date")}
+            {compactField("Age", "age", "number")}
+
+            <label className="patient-row">
+              <span className="patient-label">Gender:</span>
+
+              <select
+                name="gender"
+                value={form.gender}
+                onChange={handleChange}
+                className={inputClass}
+              >
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            {compactField("Mobile Number", "mobile")}
+            {compactField("Address", "address")}
+            {compactField("Date of Admission", "admissionDate", "date")}
+            {compactField("Date of Discharge", "dischargeDate", "date")}
+          </div>,
+        )}
+
+        {/* Chief Complaints */}
+        {section(
+          "CHIEF COMPLAINTS",
+          <div className="compact-clinical-list">
+            {clinicalOptions.map((item) => {
+              const selected = form.chiefComplaints.includes(item.id);
+
+              return (
+                <label
+                  key={item.id}
+                  className={`complaint-row ${
+                    selected ? "complaint-selected" : "complaint-unselected"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    onChange={() => toggleComplaint(item.id)}
+                    className="accent-[#D9681E] print:hidden"
+                  />
+
+                  <span className="print:hidden">{selected ? "☑ " : "☐ "}</span>
+
+                  <strong>{item.name}</strong>
+
+                  <span className="complaint-marathi">({item.marathi})</span>
+                </label>
+              );
+            })}
+          </div>,
+        )}
+
+        {/* Mental Status Examination */}
+        {section(
+          "MENTAL STATUS EXAMINATION",
+          selectedConditions.length === 0 ? (
+            <p className="text-xs text-gray-500 print:hidden">
+              Select chief complaints to show related mental status options.
+            </p>
+          ) : (
+            <div className="compact-clinical-list">
+              {mentalOptions.map((item) => symptomItem("mentalSymptoms", item))}
+            </div>
+          ),
+        )}
+
+        {/* Physical Examination */}
+        {section(
+          "PHYSICAL EXAMINATION",
+          selectedConditions.length === 0 ? (
+            <p className="text-xs text-gray-500 print:hidden">
+              Select chief complaints to show related physical status options.
+            </p>
+          ) : (
+            <div className="compact-clinical-list">
+              {physicalOptions.map((item) =>
+                symptomItem("physicalSymptoms", item),
+              )}
+            </div>
+          ),
+        )}
+
+        {/* Investigation */}
+        {section(
+          "INVESTIGATION",
+          <textarea
+            name="investigation"
+            value={form.investigation}
+            onChange={handleChange}
+            rows={2}
+            className="clinical-textarea"
+          />,
+        )}
+
+        {/* Diagnosis */}
+        {section(
+          "DIAGNOSIS",
+          <textarea
+            name="diagnosis"
+            value={form.diagnosis}
+            onChange={handleChange}
+            rows={2}
+            className="clinical-textarea"
+          />,
+        )}
+
+        {/* Treatment */}
+        {section(
+          "TREATMENT / ADVICE GIVEN",
+          <textarea
+            name="treatment"
+            value={form.treatment}
+            onChange={handleChange}
+            rows={2}
+            className="clinical-textarea"
+          />,
+        )}
+
+        {/* Signatures */}
+        <footer className="signature-footer">
+          <div>
+            Patient / Relative Signature
+            <div className="signature-line" />
+          </div>
+
+          <div>
+            Staff Signature
+            <div className="signature-line" />
+          </div>
+
+          <div>
+            Doctor Signature
+            <div className="signature-line" />
+            <strong>Dr. Sunil Unde</strong>
+            <p>M.D. (Psychiatry)</p>
+          </div>
+        </footer>
+
+        {/* Error */}
+        {error && (
+          <div className="mx-4 mt-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600 print:hidden">
+            {error}
+          </div>
+        )}
+
+        {/* Success */}
+        {success && (
+          <div className="mx-4 mt-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-700 print:hidden">
+            {success}
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="mt-6 flex flex-wrap justify-end gap-3 p-4 print:hidden">
+          {/* Dashboard */}
+          <button
+            onClick={() => navigate("/staff/dashboard")}
+            className="rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-[#073C42] transition hover:bg-gray-50"
+          >
+            Back to Dashboard
+          </button>
+
+          {/* New Form */}
+          <button
+            onClick={newForm}
+            className="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-[#073C42] transition hover:bg-gray-50"
+          >
+            <FaFileCirclePlus />
+            New Form
+          </button>
+
+          {/* Save Automatically and Print */}
+          <button
+            onClick={handlePrintForm}
+            disabled={saving || loading}
+            className="flex items-center gap-2 rounded-xl bg-[#D9681E] px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-[#BD5615] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <FaPrint />
+            {saving ? "Saving Patient..." : "Save & Print Form"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

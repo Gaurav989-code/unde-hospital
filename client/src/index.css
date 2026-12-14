@@ -1,0 +1,575 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap");
+
+@import "tailwindcss";
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: #f7faf9;
+  color: #102c2c;
+  font-family: "DM Sans", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Playfair Display", serif;
+}
+
+.font-modern {
+  font-family: "Manrope", sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #8aad18;
+  color: white;
+}
+
+/* =========================================
+   HOSPITAL A4 PAPER
+========================================= */
+
+.hospital-paper {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 8mm;
+  margin: auto;
+  box-sizing: border-box;
+  background: white;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+}
+
+/* =========================================
+   HOSPITAL HEADER
+========================================= */
+
+.hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #222;
+  padding: 8px 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.hospital-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.header-right h1 {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* =========================================
+   FORM TITLE
+========================================= */
+
+.form-title {
+  border: 1px solid #222;
+  border-top: 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 7px;
+  background: #f3f4f6;
+}
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.clinical-section {
+  border-bottom: 1px solid #222;
+  padding: 8px 10px;
+}
+
+.clinical-heading {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 11px;
+  border-bottom: 1px solid #aab0b7;
+  padding-bottom: 4px;
+  margin: 0 0 6px;
+}
+
+/* =========================================
+   PATIENT DETAILS
+   LABEL : VALUE
+========================================= */
+
+.patient-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.patient-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  min-height: 20px;
+}
+
+.patient-label {
+  width: 110px;
+  min-width: 110px;
+  font-weight: 600;
+}
+
+.patient-row input,
+.patient-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+.clinical-input {
+  padding: 2px 4px;
+  font-size: 10px;
+  min-height: 20px;
+}
+
+/* =========================================
+   CHIEF COMPLAINTS & SYMPTOMS
+========================================= */
+
+.compact-clinical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.complaint-row,
+.symptom-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 2px 0;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.complaint-marathi {
+  margin-left: 3px;
+  color: #555;
+}
+
+.complaint-selected,
+.symptom-selected {
+  color: #111;
+}
+
+.complaint-unselected,
+.symptom-unselected {
+  color: #555;
+}
+
+/* =========================================
+   INLINE CLINICAL FIELDS
+========================================= */
+
+.clinical-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 10px;
+  width: 100%;
+  min-height: 24px;
+}
+
+.clinical-inline strong {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.clinical-inline-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 10px;
+  padding: 2px;
+  color: #111;
+}
+
+/* =========================================
+   TEXTAREA SUPPORT
+========================================= */
+
+.clinical-textarea {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  height: 24px;
+  resize: none;
+  border: 0;
+  border-bottom: 1px solid #aaa;
+  outline: none;
+  background: transparent;
+  line-height: 20px;
+  font-size: 10px;
+  padding: 0 3px;
+}
+
+/* =========================================
+   SIGNATURE FOOTER
+========================================= */
+
+.signature-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 8px 5px;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 9px;
+  border: none;
+}
+
+.signature-line {
+  margin-top: 25px;
+  border-bottom: 1px solid #222;
+  margin-bottom: 4px;
+}
+
+/* =========================================
+   PRINT - A4 FULL PAGE
+========================================= */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  /* A4 PRINT AREA */
+
+  .hospital-paper {
+    width: 200mm !important;
+    min-height: 287mm !important;
+    height: auto !important;
+    padding: 3mm !important;
+    margin: 0 auto !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    box-sizing: border-box !important;
+    background: white !important;
+    color: black !important;
+
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Hospital Header */
+
+  .hospital-header {
+    padding: 4mm 4mm !important;
+    min-height: 23mm !important;
+    flex-shrink: 0 !important;
+  }
+
+  .hospital-logo {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .header-left {
+    font-size: 8px !important;
+    line-height: 1.4 !important;
+  }
+
+  .header-right {
+    font-size: 7.5px !important;
+    line-height: 1.4 !important;
+  }
+
+  .header-right h1 {
+    font-size: 16px !important;
+    margin-bottom: 1mm !important;
+  }
+
+  /* Form Title */
+
+  .form-title {
+    padding: 3mm !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Sections */
+
+  .clinical-section {
+    padding: 2.5mm 3mm !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .clinical-heading {
+    font-size: 9px !important;
+    margin-bottom: 2mm !important;
+    padding-bottom: 1.5mm !important;
+  }
+
+  /* Patient Information */
+
+  .patient-details {
+    gap: 1.2mm !important;
+  }
+
+  .patient-row {
+    font-size: 8.5px !important;
+    gap: 2mm !important;
+    min-height: 6mm !important;
+  }
+
+  .patient-label {
+    width: 28mm !important;
+    min-width: 28mm !important;
+  }
+
+  .clinical-input {
+    font-size: 9px !important;
+    min-height: 6mm !important;
+    padding: 1mm 1.5mm !important;
+    border: 0 !important;
+    border-bottom: 1px solid #aaa !important;
+  }
+
+  /* =========================================
+     SELECTED OPTIONS PRINT INLINE
+     BULLET POINTS + NATURAL WRAPPING
+  ========================================= */
+
+  .compact-clinical-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+
+    column-gap: 4mm !important;
+    row-gap: 1.5mm !important;
+  }
+
+  .complaint-row,
+  .symptom-row {
+    display: inline-flex !important;
+    align-items: baseline !important;
+
+    width: auto !important;
+    max-width: 100% !important;
+
+    gap: 0 !important;
+    padding: 0.5mm 0 !important;
+    margin: 0 !important;
+
+    font-size: 8.5px !important;
+    line-height: 1.5 !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Hide Checkbox Controls */
+
+  .complaint-row input,
+  .symptom-row input,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Hide Unselected Options */
+
+  .complaint-unselected,
+  .symptom-unselected {
+    display: none !important;
+  }
+
+  /* Large Black Bullets */
+
+  .complaint-selected::before,
+  .symptom-selected::before {
+    content: "•" !important;
+    display: inline-block !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    margin-right: 2mm !important;
+    color: black !important;
+  }
+
+  .complaint-marathi {
+    margin-left: 1mm !important;
+  }
+
+  /* =========================================
+     INLINE INVESTIGATION / DIAGNOSIS / TREATMENT
+  ========================================= */
+
+  .clinical-inline {
+    font-size: 9px !important;
+    min-height: 5mm !important;
+    line-height: 1.4 !important;
+  }
+
+  .clinical-inline strong {
+    white-space: nowrap !important;
+    font-size: 9px !important;
+  }
+
+  .clinical-inline-input {
+    font-size: 9px !important;
+    padding: 0 1mm !important;
+    border: none !important;
+    background: transparent !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Compact Textareas */
+
+  .clinical-textarea {
+    min-height: 20px !important;
+    height: 20px !important;
+    resize: none !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 9px !important;
+    line-height: 18px !important;
+    padding: 0 !important;
+  }
+
+  /* Signature Footer Without Box */
+  /* Signature Footer - Fixed at Bottom of First A4 Page */
+  @media print {
+    .hospital-paper {
+      position: relative !important;
+      height: 287mm !important;
+      min-height: 287mm !important;
+    }
+
+    .signature-footer {
+      position: absolute !important;
+      bottom: 5mm !important;
+      left: 3mm !important;
+      right: 3mm !important;
+
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 10mm !important;
+
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+
+      text-align: center !important;
+      font-size: 8px !important;
+      background: white !important;
+    }
+
+    .signature-line {
+      margin-top: 12mm !important;
+      margin-bottom: 2mm !important;
+      border-bottom: 1px solid #222 !important;
+    }
+  }
+
+  /* Hide Buttons */
+
+  button,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Print Input Values */
+
+  input,
+  select,
+  textarea {
+    color: black !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Prevent Section Splitting */
+
+  header,
+  footer,
+  section {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+@keyframes loader {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
+}
