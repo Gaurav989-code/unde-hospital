@@ -10,8 +10,7 @@ import {
   FiShield,
 } from "react-icons/fi";
 
-const API_URL = "http://localhost:5000/api";
-
+const API_URL = "https://undehospitalserver.onrender.com/api";
 const StaffLogin = () => {
   const navigate = useNavigate();
 
