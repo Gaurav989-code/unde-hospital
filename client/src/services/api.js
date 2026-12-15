@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:5000/api";
-
+const API_URL = "https://undehospitalserver.onrender.com/api";
 const request = async (url, method = "GET", body = null, config = {}) => {
   const token = localStorage.getItem("hospitalToken");
 
