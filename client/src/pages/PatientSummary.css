@@ -1,0 +1,245 @@
+.summary-page {
+  min-height: 100vh;
+  padding: 28px 18px;
+  background: #f1f5f5;
+  color: #172b2d;
+}
+
+.summary-toolbar {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.summary-back,
+.summary-print {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.summary-back {
+  color: #073c42;
+  background: white;
+  border: 1px solid #dce6e6;
+}
+
+.summary-back:hover {
+  background: #e8f2f1;
+}
+
+.summary-print {
+  color: white;
+  background: #d9681e;
+}
+
+.summary-print:hover {
+  background: #bd5615;
+}
+
+.summary-paper {
+  width: 100%;
+  max-width: 850px;
+  min-height: 1050px;
+  margin: 0 auto;
+  padding: 48px 54px;
+  background: white;
+  box-shadow: 0 8px 35px rgba(7, 60, 66, 0.08);
+}
+
+.summary-hospital-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.summary-hospital-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.summary-hospital-brand img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.summary-hospital-brand h1 {
+  color: #073c42;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.summary-hospital-brand p {
+  margin-top: 3px;
+  color: #607476;
+  font-size: 12px;
+}
+
+.summary-hospital-contact {
+  color: #425658;
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.summary-hospital-contact strong {
+  color: #073c42;
+  font-size: 13px;
+}
+
+.summary-divider {
+  height: 2px;
+  margin: 25px 0 30px;
+  background: #073c42;
+}
+
+.summary-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary-section {
+  break-inside: avoid;
+}
+
+.summary-section h2 {
+  margin-bottom: 9px;
+  color: #073c42;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.summary-editor {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  resize: vertical;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #263638;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.summary-editor:focus {
+  border-bottom: 1px dashed #9bb8b8;
+}
+
+.summary-signature {
+  width: 210px;
+  margin: 75px 0 0 auto;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.summary-signature-line {
+  border-top: 1px solid #333;
+  margin-bottom: 8px;
+}
+
+.summary-signature p {
+  color: #333;
+  font-size: 11px;
+}
+
+.summary-screen-note {
+  max-width: 850px;
+  margin: 14px auto 0;
+  color: #718184;
+  font-size: 12px;
+  text-align: center;
+}
+
+.summary-status {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #073c42;
+  font-size: 14px;
+}
+
+.summary-status button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  color: white;
+  background: #073c42;
+  cursor: pointer;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .summary-page {
+    min-height: auto;
+    padding: 0;
+    background: white;
+  }
+
+  .summary-paper {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .summary-editor {
+    min-height: 0;
+    resize: none;
+    overflow: visible;
+    border: none !important;
+    color: #111;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .summary-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .summary-signature {
+    margin-top: 55px;
+  }
+}

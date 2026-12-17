@@ -39,6 +39,7 @@ export const registerPatient = async (req, res) => {
       });
     }
 
+    // Increment patient serial number
     const counter = await Counter.findByIdAndUpdate(
       "patientSerial",
       { $inc: { sequence: 1 } },
@@ -47,7 +48,10 @@ export const registerPatient = async (req, res) => {
 
     const patient = await Patient.create({
       serialNumber: counter.sequence,
-      registrationNo: 79176 + counter.sequence,
+
+      // Fixed registration number for every patient
+      registrationNo: 79176,
+
       date: date || new Date(),
       patientName: patientName.trim(),
       age: Number(age),
@@ -134,19 +138,19 @@ export const getAllPatients = async (req, res) => {
 };
 
 // ============================================================
-// GET RECENT PATIENTS - LAST 10 DAYS
+// GET RECENT PATIENTS - LAST 20 DAYS
 // ============================================================
 
 export const getRecentPatients = async (req, res) => {
   try {
     const tenDaysAgo = new Date();
-    tenDaysAgo.setDate(tenDaysAgo.getDate() - 10);
+    tenDaysAgo.setDate(tenDaysAgo.getDate() - 20);
 
     const patients = await Patient.find({
       createdAt: { $gte: tenDaysAgo },
     })
       .sort({ createdAt: -1 })
-      .limit(10);
+      .limit(20);
 
     return res.status(200).json({
       success: true,

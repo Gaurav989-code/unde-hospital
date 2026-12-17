@@ -1,0 +1,714 @@
+.billing-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f3f8f7;
+  color: #173b3d;
+}
+
+.billing-toolbar {
+  max-width: 1100px;
+  margin: 0 auto 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.billing-eyebrow {
+  color: #d9681e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.billing-toolbar h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 5px 0;
+}
+
+.billing-toolbar p {
+  color: #718586;
+  font-size: 13px;
+}
+
+.billing-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.billing-toolbar-actions button,
+.memo-add-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.billing-reset-btn {
+  background: white;
+  color: #173b3d;
+  border: 1px solid #dce8e6 !important;
+}
+
+.billing-print-btn,
+.memo-add-btn {
+  background: #073c42;
+  color: white;
+}
+
+.billing-paper {
+  width: 100%;
+  max-width: 900px;
+  min-height: 950px;
+  padding: 42px;
+  margin: auto;
+  background: white;
+  border: 1px solid #e2e8e7;
+  box-shadow: 0 12px 40px rgba(7, 60, 66, 0.07);
+}
+
+/* Hospital Header */
+.memo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid #b34b3d;
+}
+
+.memo-hospital-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.memo-hospital-brand img.memo-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  max-width: 42px;
+  min-height: 42px;
+  max-height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.memo-hospital {
+  flex: 1;
+  min-width: 0;
+}
+
+.memo-hospital h1 {
+  color: #073c42;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.memo-hospital p {
+  color: #526466;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.memo-title {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.memo-title h2 {
+  color: #b34b3d;
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.memo-title p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Patient Details */
+.memo-patient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 25px 0;
+}
+
+.memo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #526466;
+}
+
+.memo-field.full {
+  grid-column: 1 / -1;
+}
+
+.memo-field input,
+.memo-field textarea,
+.memo-item-row input {
+  width: 100%;
+  border: 1px solid #dce6e4;
+  border-radius: 5px;
+  padding: 10px;
+  font: inherit;
+  color: #173b3d;
+  background: #fff;
+  outline: none;
+}
+
+.memo-field input:focus,
+.memo-field textarea:focus,
+.memo-item-row input:focus {
+  border-color: #d9681e;
+}
+
+/* Particulars */
+.memo-table-head,
+.memo-item-row {
+  display: grid;
+  grid-template-columns: 1fr 160px 65px;
+  gap: 10px;
+  align-items: center;
+}
+
+.memo-table-head {
+  background: #073c42;
+  color: white;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.memo-table-head span:nth-child(2) {
+  text-align: right;
+}
+
+.memo-item-row {
+  padding: 7px 0;
+  border-bottom: 1px solid #e7edec;
+}
+
+.memo-item-row input {
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #e7edec;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.memo-item-row input:nth-child(2) {
+  text-align: right;
+}
+
+.memo-delete {
+  display: flex;
+  justify-content: center;
+  border: 0;
+  background: #fff1ee;
+  color: #c24d3d;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.memo-add-btn {
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+/* Total */
+.memo-total {
+  margin-top: 30px;
+  padding: 20px 0;
+  border-top: 2px solid #b34b3d;
+  border-bottom: 1px solid #dce6e4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.memo-words {
+  max-width: 65%;
+  font-size: 12px;
+}
+
+.memo-words p {
+  margin-top: 8px;
+  color: #526466;
+  text-transform: capitalize;
+}
+
+.memo-total-value {
+  text-align: right;
+}
+
+.memo-total-value span {
+  display: block;
+  font-size: 12px;
+  color: #718586;
+}
+
+.memo-total-value strong {
+  display: block;
+  margin-top: 7px;
+  color: #b34b3d;
+  font-size: 24px;
+}
+
+/* Signatures */
+.memo-signatures {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 100px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .billing-page {
+    padding: 15px;
+  }
+
+  .billing-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .billing-toolbar-actions {
+    width: 100%;
+  }
+
+  .billing-paper {
+    padding: 20px 14px;
+  }
+
+  .memo-header {
+    gap: 10px;
+  }
+
+  .memo-hospital-brand {
+    gap: 7px;
+  }
+
+  .memo-hospital-brand img.memo-logo {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex-basis: 32px;
+  }
+
+  .memo-hospital h1 {
+    font-size: 18px;
+  }
+
+  .memo-hospital p {
+    font-size: 10px;
+  }
+
+  .memo-title h2 {
+    font-size: 17px;
+  }
+
+  .memo-title p {
+    font-size: 10px;
+  }
+
+  .memo-table-head,
+  .memo-item-row {
+    grid-template-columns: 1fr 100px 35px;
+    gap: 5px;
+  }
+
+  .memo-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memo-words {
+    max-width: 100%;
+  }
+
+  .memo-total-value {
+    text-align: left;
+  }
+}
+
+/* A4 Print */
+@page {
+  size: A4 portrait;
+  margin: 7mm;
+}
+
+@media print {
+  * {
+    box-sizing: border-box !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  body {
+    font-size: 14px !important;
+  }
+
+  .no-print,
+  .billing-toolbar {
+    display: none !important;
+  }
+
+  .billing-page {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .billing-paper {
+    width: 100% !important;
+    height: 283mm !important;
+    min-height: 283mm !important;
+    max-height: 283mm !important;
+    margin: 0 !important;
+    padding: 6mm !important;
+    border: 1px solid #b34b3d !important;
+    box-shadow: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Compact Logo and Hospital Header */
+  .billing-paper .memo-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+    padding-bottom: 9px !important;
+    border-bottom: 2px solid #b34b3d !important;
+  }
+
+  .billing-paper .memo-hospital-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .billing-paper .memo-hospital-brand img.memo-logo {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 34px !important;
+    object-fit: contain !important;
+    margin: 0 !important;
+  }
+
+  .billing-paper .memo-hospital {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .memo-hospital h1 {
+    font-size: 25px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .memo-hospital p,
+  .memo-title p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  .memo-title h2 {
+    font-size: 22px !important;
+  }
+
+  /* Patient Details */
+  .memo-patient-grid {
+    flex-shrink: 0 !important;
+    gap: 7px 14px !important;
+    padding: 10px 0 !important;
+  }
+
+  .memo-field {
+    gap: 3px !important;
+    font-size: 16px !important;
+  }
+
+  .memo-field input,
+  .memo-field textarea {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 4px 0 !important;
+    border: none !important;
+    border-bottom: 1px solid #aaa !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #111 !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .memo-field textarea {
+    height: 25px !important;
+    resize: none !important;
+    overflow: hidden !important;
+  }
+
+  /* Particulars */
+  .memo-particulars {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+  }
+
+  .memo-table-head,
+  .memo-item-row {
+    grid-template-columns: 1fr 130px 0 !important;
+    gap: 5px !important;
+  }
+
+  .memo-table-head {
+    padding: 9px 10px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    background: #eee !important;
+    color: #222 !important;
+  }
+
+  .memo-item-row {
+    min-height: 30px !important;
+    padding: 3px 0 !important;
+    border-bottom: 1px solid #ddd !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .memo-item-row input {
+    min-width: 0 !important;
+    height: 25px !important;
+    padding: 3px 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: #111 !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  .memo-item-row input:nth-child(2) {
+    text-align: right !important;
+  }
+
+  /* Amount at Bottom */
+  .memo-total {
+    flex-shrink: 0 !important;
+    margin-top: auto !important;
+    padding: 10px 0 !important;
+    border-top: 2px solid #b34b3d !important;
+    border-bottom: 1px solid #ccc !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .memo-words {
+    flex: 1 !important;
+    max-width: 70% !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  .memo-words p {
+    margin-top: 5px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-transform: capitalize !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .memo-total-value {
+    flex-shrink: 0 !important;
+    text-align: right !important;
+  }
+
+  .memo-total-value span {
+    font-size: 16px !important;
+  }
+
+  .memo-total-value strong {
+    display: block !important;
+    margin-top: 5px !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #b34b3d !important;
+    white-space: nowrap !important;
+  }
+
+  /* Signatures */
+  .memo-signatures {
+    flex-shrink: 0 !important;
+    margin-top: 0 !important;
+    padding: 16px 5px 5px !important;
+    min-height: 22mm !important;
+
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .memo-delete,
+  .memo-add-btn {
+    display: none !important;
+  }
+}
+
+.billing-bottom-actions {
+  max-width: 900px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 650px) {
+  .billing-bottom-actions {
+    justify-content: stretch;
+  }
+
+  .billing-bottom-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+
+/* Consistent button styling */
+.billing-toolbar > button,
+.billing-bottom-actions button {
+  min-height: 46px;
+  padding: 12px 22px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Dashboard and New Bill */
+.billing-reset-btn {
+  background: #fff !important;
+  color: #073c42 !important;
+  border: 1px solid #dce8e6 !important;
+}
+
+.billing-reset-btn:hover {
+  background: #eaf4f2 !important;
+  border-color: #073c42 !important;
+}
+
+/* Print Bill */
+.billing-print-btn {
+  background: #073c42 !important;
+  color: #fff !important;
+  border: 1px solid #073c42 !important;
+}
+
+.billing-print-btn:hover {
+  background: #0b5a60 !important;
+  transform: translateY(-2px);
+}
+
+/* Bottom buttons */
+.billing-bottom-actions {
+  max-width: 900px;
+  margin: 22px auto 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.billing-bottom-actions button {
+  min-width: 145px;
+}
+
+@media (max-width: 650px) {
+  .billing-toolbar > button {
+    width: 100%;
+  }
+
+  .billing-bottom-actions {
+    width: 100%;
+  }
+
+  .billing-bottom-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 10px !important;
+  }
+}

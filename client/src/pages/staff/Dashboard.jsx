@@ -13,6 +13,7 @@ import {
   FiArrowRight,
   FiFileText,
   FiChevronRight,
+  FiClipboard,
 } from "react-icons/fi";
 
 import {
@@ -58,7 +59,6 @@ const formatDate = (date) => {
   });
 };
 
-// Format chart labels with Today and Yesterday
 const formatTrendDate = (date, index, total) => {
   if (index === total - 1) return "Today";
   if (index === total - 2) return "Yesterday";
@@ -83,8 +83,18 @@ export default function Dashboard() {
     navigate("/patient-registration");
   };
 
+  const goToBilling = () => {
+    navigate("/staff/billing");
+  };
+
+  // Open the selected patient's registration form
   const goToPatientForm = (patient) => {
     navigate(`/patient-registration?patientId=${patient._id}`);
+  };
+
+  // Open the selected patient's summary
+  const goToPatientSummary = (patient) => {
+    navigate(`/staff/patient-summary?patientId=${patient._id}`);
   };
 
   const goHome = () => {
@@ -161,7 +171,6 @@ export default function Dashboard() {
             </p>
           </div>
 
-          {/* Header Buttons */}
           <div className="flex flex-wrap gap-3">
             <button
               onClick={goHome}
@@ -181,46 +190,75 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Large New Registration Button */}
-        <button
-          onClick={goToRegistration}
-          className="group relative w-full overflow-hidden rounded-3xl bg-gradient-to-r from-[#073C42] via-[#0B5A60] to-[#16817D] p-6 text-left text-white shadow-xl shadow-teal-900/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-9"
-        >
-          {/* Background Decorations */}
-          <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute -right-4 -top-10 h-44 w-44 rounded-full bg-white/5 blur-2xl" />
-          <div className="pointer-events-none absolute bottom-0 right-40 h-32 w-32 rounded-full bg-[#D9681E]/10 blur-3xl" />
+        {/* New Patient Registration + Create New Bill */}
+        <div className="space-y-4">
+          <button
+            onClick={goToRegistration}
+            className="group relative w-full overflow-hidden rounded-3xl bg-gradient-to-r from-[#073C42] via-[#0B5A60] to-[#16817D] p-6 text-left text-white shadow-xl shadow-teal-900/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl sm:p-9"
+          >
+            <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full border border-white/10" />
+            <div className="pointer-events-none absolute -right-4 -top-10 h-44 w-44 rounded-full bg-white/5 blur-2xl" />
+            <div className="pointer-events-none absolute bottom-0 right-40 h-32 w-32 rounded-full bg-[#D9681E]/10 blur-3xl" />
 
-          <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-            <div>
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D9681E] shadow-lg shadow-orange-900/20 transition group-hover:scale-110">
-                <FiUserPlus size={28} />
+            <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D9681E] shadow-lg shadow-orange-900/20 transition group-hover:scale-110">
+                  <FiUserPlus size={28} />
+                </div>
+
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-100">
+                  Patient Management
+                </p>
+
+                <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">
+                  New Patient Registration
+                </h2>
+
+                <p className="mt-3 max-w-xl text-sm leading-6 text-white/70 sm:text-base">
+                  Register a new patient and complete their hospital
+                  registration form.
+                </p>
               </div>
 
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-100">
-                Patient Management
-              </p>
+              <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-white px-6 py-4 font-bold text-[#073C42] shadow-lg transition group-hover:bg-[#D9681E] group-hover:text-white sm:px-8">
+                <FiPlus size={24} />
+                <span>Register Patient</span>
+                <FiArrowRight
+                  className="transition group-hover:translate-x-1"
+                  size={20}
+                />
+              </div>
+            </div>
+          </button>
 
-              <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">
-                New Patient Registration
-              </h2>
+          {/* Create New Bill */}
+          <button
+            onClick={goToBilling}
+            className="group relative flex w-full items-center justify-between overflow-hidden rounded-2xl bg-gradient-to-r from-[#D9681E] via-[#E77B32] to-[#F4A261] p-5 text-left text-white shadow-lg shadow-orange-900/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:px-8 sm:py-6"
+          >
+            <div className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full border border-white/20" />
+            <div className="pointer-events-none absolute right-20 top-0 h-32 w-32 rounded-full bg-white/10 blur-3xl" />
 
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/70 sm:text-base">
-                Register a new patient and complete their hospital registration
-                form.
-              </p>
+            <div className="relative z-10 flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 transition group-hover:scale-110">
+                <FiFileText size={25} />
+              </div>
+
+              <div>
+                <h3 className="text-lg font-extrabold sm:text-xl">
+                  Create New Bill
+                </h3>
+                <p className="mt-1 text-xs text-white/80 sm:text-sm">
+                  Generate patient cash memo and print hospital bill
+                </p>
+              </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-white px-6 py-4 font-bold text-[#073C42] shadow-lg transition group-hover:bg-[#D9681E] group-hover:text-white sm:px-8">
-              <FiPlus size={24} />
-              <span>Register Patient</span>
-              <FiArrowRight
-                className="transition group-hover:translate-x-1"
-                size={20}
-              />
+            <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#D9681E] transition group-hover:bg-[#073C42] group-hover:text-white">
+              <FiArrowRight size={21} />
             </div>
-          </div>
-        </button>
+          </button>
+        </div>
 
         {/* Error */}
         {error && (
@@ -280,19 +318,16 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Chart */}
           <div className="mt-8 flex h-52 items-end justify-between gap-2 sm:gap-4">
             {trend.map((item, index) => (
               <div
                 key={item.date}
                 className="flex h-full flex-1 flex-col items-center justify-end gap-3"
               >
-                {/* Registration Count */}
                 <span className="text-xs font-semibold text-gray-500">
                   {item.count}
                 </span>
 
-                {/* Bar */}
                 <div className="flex h-36 w-full items-end justify-center">
                   <div
                     className={`w-full max-w-12 rounded-t-lg transition-all duration-500 ${
@@ -307,7 +342,6 @@ export default function Dashboard() {
                   />
                 </div>
 
-                {/* Date Label */}
                 <span
                   className={`whitespace-nowrap text-[10px] sm:text-xs ${
                     index === trend.length - 1
@@ -321,7 +355,6 @@ export default function Dashboard() {
             ))}
           </div>
 
-          {/* Chart Footer */}
           <div className="mt-5 flex items-center justify-center gap-2 border-t border-gray-100 pt-4 text-xs text-gray-400">
             <span className="h-2.5 w-2.5 rounded-full bg-[#D9681E]" />
             Today's Registration Activity
@@ -337,7 +370,7 @@ export default function Dashboard() {
               </h2>
 
               <p className="mt-1 text-sm text-gray-500">
-                Select a patient to open their registration form
+                Open a patient's registration form or view their summary.
               </p>
             </div>
 
@@ -358,7 +391,7 @@ export default function Dashboard() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[650px] text-left">
+            <table className="w-full min-w-[900px] text-left">
               <thead className="bg-gray-50">
                 <tr className="text-xs uppercase tracking-wider text-gray-500">
                   <th className="px-6 py-4">Serial No.</th>
@@ -366,7 +399,7 @@ export default function Dashboard() {
                   <th className="px-6 py-4">Age</th>
                   <th className="px-6 py-4">Gender</th>
                   <th className="px-6 py-4">Registration Date</th>
-                  <th className="px-6 py-4">Open</th>
+                  <th className="px-6 py-4">Actions</th>
                 </tr>
               </thead>
 
@@ -374,14 +407,7 @@ export default function Dashboard() {
                 {patients.map((patient) => (
                   <tr
                     key={patient._id}
-                    onClick={() => goToPatientForm(patient)}
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        goToPatientForm(patient);
-                      }
-                    }}
-                    className="cursor-pointer transition hover:bg-teal-50/60 focus:bg-teal-50 focus:outline-none"
+                    className="transition hover:bg-teal-50/40"
                   >
                     <td className="px-6 py-4 text-sm font-semibold text-[#073C42]">
                       #{patient.serialNumber}
@@ -411,11 +437,29 @@ export default function Dashboard() {
                       {formatDate(patient.date)}
                     </td>
 
+                    {/* Patient Actions */}
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-[#0B7775]">
-                        <FiFileText size={17} />
-                        Open Form
-                        <FiChevronRight size={16} />
+                      <div className="flex items-center gap-3">
+                        {/* Open Form Button */}
+                        <button
+                          type="button"
+                          onClick={() => goToPatientForm(patient)}
+                          className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-[#0B7775] transition hover:bg-teal-100"
+                        >
+                          <FiFileText size={17} />
+                          Open Form
+                          <FiChevronRight size={16} />
+                        </button>
+
+                        {/* Summary Button */}
+                        <button
+                          type="button"
+                          onClick={() => goToPatientSummary(patient)}
+                          className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-orange-50 px-3 py-2 text-sm font-semibold text-[#D9681E] transition hover:bg-[#D9681E] hover:text-white"
+                        >
+                          <FiClipboard size={17} />
+                          Summary
+                        </button>
                       </div>
                     </td>
                   </tr>

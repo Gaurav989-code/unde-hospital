@@ -19,6 +19,8 @@ const Contact = lazy(() => import("./pages/Contact"));
 const StaffLogin = lazy(() => import("./pages/StaffLogin"));
 const Dashboard = lazy(() => import("./pages/staff/Dashboard"));
 const PatientRegistration = lazy(() => import("./pages/PatientRegistration"));
+const Billing = lazy(() => import("./pages/Billing"));
+const PatientSummary = lazy(() => import("./pages/PatientSummary"));
 
 // Premium Page Loader
 function PageLoader() {
@@ -103,6 +105,8 @@ function App() {
     "/staff-login",
     "/staff/dashboard",
     "/patient-registration",
+    "/staff/billing",
+    "/staff/patient-summary",
   ];
 
   const hideWebsiteLayout = staffRoutes.includes(location.pathname);
@@ -143,6 +147,26 @@ function App() {
               element={
                 <ProtectedRoute>
                   <PatientRegistration />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Protected Billing */}
+            <Route
+              path="/staff/billing"
+              element={
+                <ProtectedRoute>
+                  <Billing />
+                </ProtectedRoute>
+              }
+            />
+
+            {/* Protected Patient Summary */}
+            <Route
+              path="/staff/patient-summary"
+              element={
+                <ProtectedRoute>
+                  <PatientSummary />
                 </ProtectedRoute>
               }
             />

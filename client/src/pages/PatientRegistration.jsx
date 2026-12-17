@@ -23,6 +23,12 @@ const clinicalOptions = [
       "Lack of enthusiasm, low motivation, and feelings of worthlessness (निरुत्साही वाटणे)",
       "Difficulty concentrating, remembering, or making decisions",
       "Recurrent thoughts of death or suicide (आत्महत्येचे विचार येणे)",
+      "Excessive or inappropriate guilt and harsh self-criticism over minor past mistakes",
+      "Social withdrawal and isolating oneself from family, friends, and social gatherings",
+      "Increased irritability, frustration, or emotional outbursts over small matters",
+      "Frequent tearfulness or crying spells without an obvious trigger",
+      "Pessimistic outlook and feeling helpless to change one's situation",
+      "Apathy or emotional numbness (feeling detached and unable to feel joy or grief)",
     ],
     physical: [
       "Chronic fatigue, tiredness, and low physical energy",
@@ -30,8 +36,23 @@ const clinicalOptions = [
       "Significant changes in appetite and body weight (weight loss or gain)",
       "Psychomotor changes (noticeably slowed speech/movements or physical restlessness)",
       "Unexplained body aches, headaches, or digestive problems",
+      "Early morning awakening: Waking up hours earlier than usual and being unable to fall back asleep",
+      "Heavy feeling in the arms or legs (leaden paralysis) making simple tasks feel exhausting",
+      "Decreased libido (loss of sexual interest or drive)",
+      "Neglect of personal hygiene, bathing, and daily self-care routines",
+      "Weakened immune response or prolonged recovery from minor illnesses",
+      "Stooped posture, slumped shoulders, and reduced facial expressiveness",
+    ],
+    diagnosis: [
+      "Persistent depressed mood and/or loss of interest or pleasure lasting at least 2 weeks.",
+      "Significant changes in appetite, weight, or sleep patterns (insomnia or oversleeping).",
+      "Chronic fatigue, low energy, and noticeable slowing or restlessness in physical movement.",
+      "Feelings of worthlessness, excessive guilt, or diminished ability to concentrate.",
+      "Recurrent thoughts of death or suicide.",
+      "Symptoms cause significant distress or impairment in daily social and work functioning.",
     ],
   },
+
   {
     id: "mania",
     name: "Mood Disorder – Mania",
@@ -42,14 +63,35 @@ const clinicalOptions = [
       "Inflated self-esteem or grandiosity (unrealistic beliefs about one's abilities or power)",
       "Easily distracted with poor judgment and impulsive decision-making",
       "Agitation, aggression, or violent behavior (हिंसक होणे)",
+      "Flight of ideas: Rapidly jumping from one topic to another with loose connections",
+      "Impulsive and excessive spending, financial recklessness, or giving away valuables",
+      "Increased sociability, intrusive behavior, or dominating conversations without regard for boundaries",
+      "Low frustration tolerance: Quick temper, hostility, or anger when plans are questioned or blocked",
+      "Grandiose or paranoid delusions and hallucinations in severe manic episodes",
+      "Lack of insight: Refusing to believe anything is wrong despite erratic behavior",
     ],
     physical: [
       "Markedly decreased need for sleep without feeling tired (झोपेची गरज कमी होणे)",
       "Extreme surge in physical energy and goal-directed hyperactivity",
       "Physical restlessness and inability to sit still",
       "Risk-taking physical behaviors (e.g., reckless driving, substance misuse)",
+      "Increased psychomotor activity: Pacing, fidgeting, or starting multiple tasks simultaneously",
+      "Heightened sex drive (hypersexuality) and impulsive sexual behavior",
+      "Neglecting meals or hydration due to constant activity, leading to weight loss or exhaustion",
+      "Loud, forceful voice or hoarseness from non-stop talking or shouting",
+      "Flushed skin, sweating, or physical signs of overexertion",
+      "Flamboyant, provocative, or uncharacteristically disorganized dressing and grooming",
+    ],
+    diagnosis: [
+      "Abnormally elevated, euphoric, or irritable mood lasting at least 7 consecutive days.",
+      "Persistently increased physical energy and goal-directed hyperactivity.",
+      "Markedly decreased need for sleep without feeling tired.",
+      "Racing thoughts, flight of ideas, and rapid, pressured speech.",
+      "Inflated self-esteem, grandiosity, and impulsive high-risk decision-making.",
+      "Severe mood disturbance causing functional impairment, hospitalization, or psychosis.",
     ],
   },
+
   {
     id: "schizophrenia",
     name: "Schizophrenia",
@@ -60,14 +102,35 @@ const clinicalOptions = [
       "Disorganized Thinking/Speech: Incoherent, illogical, or jumbled speech (असंबद्ध बोलणे)",
       "Negative Symptoms: Emotional flatness, social withdrawal, and lack of motivation",
       "Impulsive aggression or violent outbursts triggered by fear or delusions (हिंसक होणे)",
+      "Alogia: Reduced speech output, brief empty replies, or sudden blocking of thoughts",
+      "Anhedonia: Inability to experience pleasure or interest in previously enjoyed activities",
+      "Cognitive deficits: Impaired working memory, poor attention, and difficulty planning or organizing tasks",
+      "Anosognosia: Lack of awareness or insight that one is experiencing an illness",
+      "Inappropriate affect: Laughing, crying, or reacting emotionally in ways unrelated to the situation",
+      "Ideas of reference: Believing everyday events, TV broadcasts, or gestures carry special personal messages",
     ],
     physical: [
       "Aimless wandering or pacing without purpose (विनाकारण भटकंती करणे)",
       "Grossly disorganized behavior or inappropriate physical reactions",
       "Catatonia (unusual postures, rigid muscles, or lack of physical responsiveness)",
       "Neglect of personal hygiene, grooming, and nutrition",
+      "Psychomotor agitation: Restlessness, repetitive movements, or inability to sit still",
+      "Psychomotor retardation: Noticeably slowed physical movements, gestures, and reaction times",
+      "Severe sleep-wake cycle inversion (staying awake all night and sleeping during the day)",
+      "Unusual facial expressions, grimacing, or repetitive mannerisms",
+      "Reduced eye contact and diminished body language during communication",
+      "Changes in appetite or neglect of basic bodily needs (forgetting to eat or drink water)",
+    ],
+    diagnosis: [
+      "Presence of two or more active psychotic symptoms (delusions, hallucinations, or disorganized speech).",
+      "Continuous signs of disturbance lasting at least 6 months (with at least 1 month of active symptoms).",
+      "Marked decline in work, interpersonal relationships, or personal self-care.",
+      "Negative symptoms such as emotional flatness, social withdrawal, or lack of motivation.",
+      "Grossly disorganized behavior or catatonic physical responses.",
+      "Symptoms are not caused by substance use, medication, or another mood/medical disorder.",
     ],
   },
+
   {
     id: "anxiety",
     name: "Anxiety Disorder",
@@ -77,14 +140,35 @@ const clinicalOptions = [
       "Irrational fear or a constant sense of impending danger (अकारण भिती वाटणे)",
       "Feeling mentally on edge, irritable, or restless (अस्वस्थ होणे)",
       "Difficulty concentrating or mind going blank due to worry",
+      "Overthinking worst-case scenarios and catastrophizing minor issues",
+      "Feeling overwhelmed, helpless, or out of control",
+      "Avoidance of places, people, or situations that trigger fear or worry",
+      "Hypervigilance: constantly scanning surroundings for potential threats",
+      "Indecisiveness and persistent fear of making the wrong decision",
+      "Feelings of detachment from oneself or surroundings (derealization/depersonalization) during severe panic",
     ],
     physical: [
       "Heart palpitations, racing heart, or chest tightness (छातीत धडधड होणे)",
       "Trembling or shaking of hands and body (कंप होणे)",
       "Feeling of heaviness in the head, dizziness, or headaches (डोके जड वाटणे)",
       "Sweating, shortness of breath, muscle tension, and stomach upset",
+      "Sleep disturbances: trouble falling asleep, waking up frequently, or unrefreshing sleep",
+      "Chronic fatigue and easily becoming exhausted from constant tension",
+      "Dry mouth, difficulty swallowing, or a feeling of a lump in the throat",
+      "Nausea, indigestion, abdominal cramps, or frequent urination/diarrhea",
+      "Numbness, tingling sensations (pins and needles) in hands, feet, or face",
+      "Hot flashes, sudden chills, or flushing of the skin",
+    ],
+    diagnosis: [
+      "Excessive, uncontrollable worry occurring more days than not for at least 6 months.",
+      "Difficulty controlling anxious thoughts across multiple daily situations or events.",
+      "Persistent restlessness, irritability, or feeling mentally on edge.",
+      "Frequent physical tension symptoms such as muscle tightness, fatigue, or sleep trouble.",
+      "Impaired concentration or mind going blank due to chronic worry.",
+      "Clinically significant distress that interferes with work, social, or daily life.",
     ],
   },
+
   {
     id: "addiction",
     name: "Addiction / Substance Use Disorder",
@@ -92,13 +176,35 @@ const clinicalOptions = [
     mental: [
       "Intense cravings and preoccupation with obtaining and using substances like cigarettes, cannabis, opium, or alcohol (सिगारेट, गांजा, अफू, दारू व इतर अमली पदार्थांचे सेवन करणे)",
       "Inability to control or cut down substance use despite wanting to",
-      "Mood swings, irritability, anxiety, or paranoia during intoxication or withdrawal",
+      "Consuming substances in larger amounts or for a longer period than originally intended",
+      "Spending excessive time obtaining, using, or recovering from the substance",
+      "Mood swings, irritability, anxiety, depression, or paranoia during intoxication or withdrawal",
+      "Impaired judgment, poor concentration, memory lapses, or confusion",
       "Neglecting work, school, or family responsibilities due to substance use",
+      "Giving up or reducing important social, occupational, or recreational activities",
+      "Continuing substance use despite persistent relationship conflicts or psychological problems",
+      "Engaging in risky or hazardous behaviors while under the influence (e.g., reckless driving)",
+      "Defensiveness, secrecy, lying, or denial regarding the extent of substance use",
     ],
     physical: [
       "Tolerance: Needing progressively larger amounts of the substance to achieve the same effect",
       "Withdrawal Symptoms: Physical sickness when stopping use (shaking, sweating, nausea, rapid heart rate, or seizures)",
       "Deteriorating physical health (weight loss, bloodshot eyes, slurred speech, poor coordination, or organ damage)",
+      "Severe sleep disturbances (insomnia, hypersomnia, or disrupted sleep-wake cycles)",
+      "Changes in appetite leading to noticeable weight loss or weight gain",
+      "Chronic fatigue, low energy, or extreme lethargy",
+      "Neglect of personal hygiene and physical appearance",
+      "Frequent headaches, dizziness, or gastrointestinal issues (stomach pain, vomiting)",
+      "Changes in pupil size (abnormally dilated or constricted pupils)",
+      "Physical signs of route of administration (e.g., needle track marks, nasal irritation, or chronic cough)",
+    ],
+    diagnosis: [
+      "Loss of control over substance quantity and frequency despite wanting to quit.",
+      "Intense cravings and constant preoccupation with obtaining or using the substance.",
+      "Neglecting work, studies, or family responsibilities due to substance use.",
+      "Continued use despite severe physical health damage or relationship conflicts.",
+      "Tolerance: Needing progressively higher doses to achieve the same effect.",
+      "Withdrawal: Experiencing physical or mental sickness when stopping use.",
     ],
   },
 ];
@@ -254,21 +360,30 @@ export default function PatientRegistration() {
     const selected = form.chiefComplaints.includes(id);
     const related = clinicalOptions.find((item) => item.id === id);
 
-    setForm((prev) => ({
-      ...prev,
+    if (!related) return;
 
-      chiefComplaints: selected
-        ? prev.chiefComplaints.filter((x) => x !== id)
-        : [...prev.chiefComplaints, id],
+    setForm((prev) => {
+      const remainingDiagnosis = selected
+        ? (prev.diagnosis || "")
+            .split("\n")
+            .filter((value) => value && !related.diagnosis.includes(value))
+            .join("\n")
+        : prev.diagnosis;
 
-      mentalSymptoms: selected
-        ? prev.mentalSymptoms.filter((x) => !related.mental.includes(x))
-        : prev.mentalSymptoms,
-
-      physicalSymptoms: selected
-        ? prev.physicalSymptoms.filter((x) => !related.physical.includes(x))
-        : prev.physicalSymptoms,
-    }));
+      return {
+        ...prev,
+        chiefComplaints: selected
+          ? prev.chiefComplaints.filter((x) => x !== id)
+          : [...prev.chiefComplaints, id],
+        mentalSymptoms: selected
+          ? prev.mentalSymptoms.filter((x) => !related.mental.includes(x))
+          : prev.mentalSymptoms,
+        physicalSymptoms: selected
+          ? prev.physicalSymptoms.filter((x) => !related.physical.includes(x))
+          : prev.physicalSymptoms,
+        diagnosis: remainingDiagnosis,
+      };
+    });
 
     setError("");
     setSuccess("");
@@ -280,6 +395,22 @@ export default function PatientRegistration() {
 
   const mentalOptions = selectedConditions.flatMap((item) => item.mental);
   const physicalOptions = selectedConditions.flatMap((item) => item.physical);
+  const diagnosisOptions = selectedConditions.flatMap((item) => item.diagnosis);
+  const selectedDiagnosis = (form.diagnosis || "").split("\n").filter(Boolean);
+
+  const toggleDiagnosis = (item) => {
+    setForm((prev) => {
+      const current = (prev.diagnosis || "").split("\n").filter(Boolean);
+      const updated = current.includes(item)
+        ? current.filter((value) => value !== item)
+        : [...current, item];
+
+      return { ...prev, diagnosis: updated.join("\n") };
+    });
+
+    setError("");
+    setSuccess("");
+  };
 
   // SAVE AND PRINT
   const handlePrintForm = async () => {
@@ -496,24 +627,65 @@ export default function PatientRegistration() {
     <div className="min-h-screen bg-slate-100">
       {/* DIGITAL ENTRY INTERFACE */}
       <div className="print:hidden">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 bg-[#073C42] px-5 py-4 text-white shadow-lg">
-          <button
-            onClick={() => navigate("/staff/dashboard")}
-            className="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
-          >
-            ← Dashboard
-          </button>
+        <header className="sticky top-0 z-50 overflow-hidden border-b border-white/10 bg-gradient-to-r from-[#052F34] via-[#073C42] to-[#0B5558] px-4 py-3 text-white shadow-xl sm:px-6 sm:py-4">
+          {/* Background decoration */}
+          <div className="pointer-events-none absolute -right-16 -top-24 h-52 w-52 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-8 -top-16 h-36 w-36 rounded-full bg-[#D9681E]/10 blur-3xl" />
 
-          <div className="text-center">
-            <h1 className="text-sm font-bold tracking-wider">UNDE HOSPITAL</h1>
-            <p className="text-xs text-teal-100">Patient Management</p>
+          <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-3">
+            {/* Dashboard Button */}
+            <button
+              onClick={() => navigate("/staff/dashboard")}
+              className="group flex shrink-0 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-[#F4A261] hover:bg-[#D9681E] sm:px-5 sm:text-sm"
+            >
+              <span className="text-lg transition-transform duration-300 group-hover:-translate-x-1">
+                ←
+              </span>
+              <span>Dashboard</span>
+            </button>
+
+            {/* Hospital Branding */}
+            <div className="flex min-w-0 items-center justify-center gap-2.5 sm:gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 p-1.5 shadow-inner sm:h-12 sm:w-12">
+                <img
+                  src="/images/unde-logo.png"
+                  alt="UNDE Hospital Logo"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              <div className="min-w-0 text-center sm:text-left">
+                <h1 className="truncate text-xs font-extrabold tracking-[0.12em] sm:text-base sm:tracking-[0.18em]">
+                  UNDE HOSPITAL
+                </h1>
+                <p className="mt-0.5 text-[9px] font-medium tracking-[0.12em] text-teal-100/75 sm:text-xs sm:tracking-[0.2em]">
+                  PATIENT MANAGEMENT
+                </p>
+              </div>
+            </div>
+
+            {/* Registration Status */}
+            <div
+              className={`flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-2 text-[9px] font-bold sm:gap-2 sm:px-4 sm:text-xs ${
+                isExistingPatient
+                  ? "border-blue-300/20 bg-blue-400/10 text-blue-100"
+                  : "border-orange-300/20 bg-orange-400/10 text-orange-100"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  isExistingPatient ? "bg-blue-300" : "bg-[#F4A261]"
+                }`}
+              />
+              <span className="hidden sm:inline">
+                {isExistingPatient ? "Existing Record" : "New Registration"}
+              </span>
+              <span className="sm:hidden">
+                {isExistingPatient ? "Existing" : "New"}
+              </span>
+            </div>
           </div>
-
-          <span className="rounded-full bg-white/10 px-3 py-2 text-xs">
-            {isExistingPatient ? "Existing Record" : "New Registration"}
-          </span>
         </header>
-
         <main className="mx-auto max-w-6xl px-4 py-8 md:px-6">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
@@ -713,36 +885,91 @@ export default function PatientRegistration() {
             )}
           </section>
 
-          {/* NOTES */}
+          {/* DIAGNOSIS OPTIONS */}
           <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 font-bold text-teal-800">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 font-bold text-[#D9681E]">
                 05
               </div>
-
               <div>
-                <h2 className="font-bold text-[#073C42]">Clinical Notes</h2>
+                <h2 className="font-bold text-[#073C42]">Diagnosis</h2>
                 <p className="text-xs text-slate-400">
-                  Investigation, diagnosis and treatment
+                  Select relevant diagnosis options based on chief complaints
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-5">
-              {textAreaField(
-                "Investigation",
-                "investigation",
-                "Enter investigation details...",
-              )}
+            {diagnosisOptions.length ? (
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {diagnosisOptions.map((item) => {
+                  const selected = selectedDiagnosis.includes(item);
+                  return (
+                    <label
+                      key={item}
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm leading-relaxed transition ${
+                        selected
+                          ? "border-orange-500 bg-orange-50 text-orange-900"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-orange-300"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleDiagnosis(item)}
+                        className="mt-1 accent-orange-600"
+                      />
+                      <span>{item}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-slate-300 p-5 text-center text-sm text-slate-400">
+                Select a chief complaint to display related diagnosis options.
+              </p>
+            )}
+          </section>
 
-              {textAreaField("Diagnosis", "diagnosis", "Enter diagnosis...")}
-
-              {textAreaField(
-                "Treatment / Advice Given",
-                "treatment",
-                "Enter treatment and advice...",
-              )}
+          {/* INVESTIGATION */}
+          <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 font-bold text-teal-800">
+                06
+              </div>
+              <div>
+                <h2 className="font-bold text-[#073C42]">Investigation</h2>
+                <p className="text-xs text-slate-400">
+                  Enter investigation details
+                </p>
+              </div>
             </div>
+            {textAreaField(
+              "Investigation",
+              "investigation",
+              "Enter investigation details...",
+            )}
+          </section>
+
+          {/* TREATMENT / ADVICE */}
+          <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-7">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 font-bold text-teal-800">
+                07
+              </div>
+              <div>
+                <h2 className="font-bold text-[#073C42]">
+                  Treatment / Advice Given
+                </h2>
+                <p className="text-xs text-slate-400">
+                  Enter prescribed treatment and advice
+                </p>
+              </div>
+            </div>
+            {textAreaField(
+              "Treatment / Advice Given",
+              "treatment",
+              "Enter treatment and advice...",
+            )}
           </section>
 
           {/* ACTION BUTTONS */}
@@ -897,14 +1124,27 @@ export default function PatientRegistration() {
           </div>,
         )}
 
+        {/* DIAGNOSIS */}
+        {section(
+          "DIAGNOSIS",
+          <div className="compact-clinical-list">
+            {selectedDiagnosis.length ? (
+              selectedDiagnosis.map((item) => (
+                <div className="symptom-row symptom-selected" key={item}>
+                  <span>{item}</span>
+                </div>
+              ))
+            ) : (
+              <p>No diagnosis selected.</p>
+            )}
+          </div>,
+        )}
+
         {/* INVESTIGATION */}
         {section(
           "INVESTIGATION",
           printInlineField("Investigation", "investigation"),
         )}
-
-        {/* DIAGNOSIS */}
-        {section("DIAGNOSIS", printInlineField("Diagnosis", "diagnosis"))}
 
         {/* TREATMENT */}
         {section(
